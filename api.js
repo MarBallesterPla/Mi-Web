@@ -41,3 +41,41 @@
   carrega();
   if (REFRESC_MS > 0) setInterval(carrega, REFRESC_MS);
 })();
+
+
+// Formulari de contacte (Web3Forms) amb validaci? i missatge d'?xit/error.
+(() => {
+  const form = document.getElementById("formulari-contacte");
+  const estat = document.getElementById("form-estat");
+  if (!form || !estat) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const key = form.querySelector('[name="access_key"]')?.value?.trim();
+    if (!key || key === "POSA_ACI_LA_TEUA_CLAU_WEB3FORMS") {
+      estat.textContent = "El formulari encara no est? activat. Escriu-me a mar_ballester@hotmail.com";
+      estat.className = "formulari__estat formulari__estat--error";
+      return;
+    }
+    estat.textContent = "Enviant...";
+    estat.className = "formulari__estat";
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+      const data = await res.json();
+      if (data.success) {
+        estat.textContent = "Missatge enviat! Gr?cies per escriure'm.";
+        estat.className = "formulari__estat formulari__estat--ok";
+        form.reset();
+      } else {
+        throw new Error(data.message || "Error");
+      }
+    } catch (err) {
+      estat.textContent = "No s'ha pogut enviar. Prova amb el correu: mar_ballester@hotmail.com";
+      estat.className = "formulari__estat formulari__estat--error";
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+})();

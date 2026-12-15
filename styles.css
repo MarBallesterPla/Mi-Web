@@ -412,6 +412,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gw-link{margin:0;font-family:var(--mono);font-size:.74rem}
 .gw-link a{color:var(--groc-fort);text-decoration:underline;text-underline-offset:3px}
 .gw-link a:hover{color:var(--text)}
+
+/* ????????????????????????????????
+   FORMULARI DE CONTACTE
+   ???????????????????????????????? */
+.formulari{margin:2rem 0 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1.25rem;border:1px solid rgba(239,234,217,.25);border-radius:8px;background:rgba(239,234,217,.05);position:relative;z-index:2}
+.formulari__camp{display:flex;flex-direction:column;gap:.35rem}
+.formulari__camp span{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(239,234,217,.72)}
+.formulari__camp input,.formulari__camp textarea{width:100%;padding:.8rem .9rem;border:1px solid rgba(239,234,217,.25);border-radius:4px;background:rgba(255,255,255,.06);color:#EFEAD9;font:inherit;font-size:.95rem}
+.formulari__camp input::placeholder,.formulari__camp textarea::placeholder{color:rgba(239,234,217,.4)}
+.formulari__camp input:focus,.formulari__camp textarea:focus{outline:2px solid var(--groc);outline-offset:2px;border-color:var(--groc)}
+.formulari__camp--gran{grid-column:1/-1}
+.formulari__accio{grid-column:1/-1;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.formulari__estat{margin:0;font-family:var(--mono);font-size:.78rem;color:rgba(239,234,217,.8);min-height:1.2em}
+.formulari__estat--ok{color:#9CCFAA}
+.formulari__estat--error{color:#F0A177}
+@media (max-width:640px){.formulari{grid-template-columns:1fr}}
 /* ═══════════ RESPONSIVE ═══════════ */
 @media (max-width:980px){
   .hero__graella,.sobre__graella,.fet__cap{grid-template-columns:1fr}

@@ -4,9 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Mar Ballester Pla — 1r DAM · IES Simarro</title>
-  <meta name="description" content="Web personal de Mar Ballester Pla, estudiant de 1r de DAM a l'IES Simarro. Segona oportunitat, programació, natura i gimnàs.">
+    <title>Mar Ballester Pla ? 1r DAM ? IES Simarro</title>
+  <meta name="description" content="Web personal de Mar Ballester Pla, estudiant de 1r de DAM a l'IES Simarro. Segona oportunitat, programaci?, natura i gimn?s.">
   <meta name="theme-color" content="#2F5D46">
+  <meta property="og:title" content="Mar Ballester Pla ? web personal">
+  <meta property="og:description" content="Estudiant de 1r de DAM a l'IES Simarro. Una segona oportunitat, mosset a mosset.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://marballesterpla.github.io/Mi-Web/">
+  <meta property="og:image" content="https://marballesterpla.github.io/Mi-Web/media/mosset-natura.svg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232F5D46'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23F4F0E4'%3EM%3C/text%3E%3C/svg%3E">
 
@@ -587,6 +593,29 @@
         <a class="btn btn--plena btn--gran" href="mailto:mar_ballester@hotmail.com">mar_ballester@hotmail.com</a>
         <button class="btn" id="copiar" type="button" data-correu="mar_ballester@hotmail.com">Copiar el correu</button>
       </div>
+
+      <!-- Formulari de contacte (Web3Forms). Per activar-lo: crea una clau gratis a https://web3forms.com i pega-la ac? baix en value="". -->
+      <form class="formulari" id="formulari-contacte" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="POSA_ACI_LA_TEUA_CLAU_WEB3FORMS">
+        <input type="hidden" name="subject" value="Nou missatge des de la web de Mar Ballester">
+        <input type="hidden" name="from_name" value="Web de Mar Ballester">
+        <label class="formulari__camp">
+          <span>Nom</span>
+          <input type="text" name="name" required autocomplete="name" placeholder="Com et dius?">
+        </label>
+        <label class="formulari__camp">
+          <span>Correu</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="el-teu@correu.com">
+        </label>
+        <label class="formulari__camp formulari__camp--gran">
+          <span>Missatge</span>
+          <textarea name="message" required rows="4" placeholder="Escriu-me el que vulgues..."></textarea>
+        </label>
+        <div class="formulari__accio">
+          <button class="btn btn--plena" type="submit">Enviar missatge</button>
+          <p class="formulari__estat" id="form-estat" role="status" aria-live="polite"></p>
+        </div>
+      </form>
 
       <ul class="peu__enllacos">
         <li><a href="mailto:mar_ballester@hotmail.com">Correu <span aria-hidden="true">↗</span></a><small>mar_ballester@hotmail.com</small></li>
