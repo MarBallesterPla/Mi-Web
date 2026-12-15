@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Il·lustració de muntanyes i un camí al sol">
+  <defs>
+    <linearGradient id="cel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7E7A6"/>
+      <stop offset="100%" stop-color="#F2C200"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#cel)"/>
+  <circle cx="470" cy="92" r="34" fill="#FFF6C9"/>
+  <path d="M0 250 L90 150 L160 200 L250 110 L340 190 L430 130 L540 210 L640 170 L640 360 L0 360 Z" fill="#8FBF9F"/>
+  <path d="M0 290 L110 210 L190 250 L290 170 L390 240 L500 190 L640 240 L640 360 L0 360 Z" fill="#2F5D46"/>
+  <path d="M280 360 C300 300, 330 280, 360 250 S430 210, 470 180" fill="none" stroke="#F4F0E4" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 14"/>
+  <path d="M0 315 C120 305, 220 330, 320 315 S520 290, 640 305 L640 360 L0 360 Z" fill="#C97B34" opacity=".35"/>
+</svg>

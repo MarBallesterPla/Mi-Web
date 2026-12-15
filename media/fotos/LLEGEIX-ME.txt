@@ -1,0 +1,5 @@
+﻿Foto pròpia (recomanat per a la rúbrica):
+- Guarda ací una foto teua (el teu escriptori, un camí, el teu llibre...) en format .webp o .jpg.
+- Nom exemple: foto-mar.webp
+- Després substitueix la ruta a index.html i posa un alt descriptiu.
+- Optimitza-la amb https://squoosh.app (qualitat 60-75).

@@ -387,6 +387,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* M?s mossets (details) */
 .llindars__extra{margin-top:2.8rem;max-width:900px}
 .llindars__extra .intro{color:var(--t??nue);margin-bottom:1rem}
+.llindars__propi{margin:0 0 1.2rem;max-width:420px}
+.llindars__propi img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--l??nia)}
+.llindars__propi figcaption{margin-top:.45rem;font-family:var(--mono);font-size:.66rem;color:var(--t??nue)}
 .mossets{display:grid;gap:.75rem}
 .mosset{border:1px solid var(--l??nia);border-radius:6px;background:var(--panell);padding:.2rem .9rem}
 .mosset summary{cursor:pointer;padding:.8rem 0;font-family:var(--cos);font-weight:600;list-style:none;display:flex;align-items:center;gap:.7rem}
