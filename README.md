@@ -7,6 +7,7 @@ Publicada en GitHub Pages: https://marballesterpla.github.io/Mi-Web/
 - `index.html` — estructura semántica (header, nav, main, secciones, footer).
 - `style.css` — tokens CSS, paleta y tipografías (Fraunces / Hanken / Plex Mono), modo día/noche.
 - `script.js` — menú móvil, filtro de tarjetas y tema con localStorage.
+- `chatbot.js` — chatbot-árbol de contacto (sin IA, sin red) con respuestas preparadas.
 
 ## Decisiones de arquitectura
 1. **Tokens CSS en vez de colores sueltos** — el modo oscuro cambia de golpe sin tocar cada regla.
