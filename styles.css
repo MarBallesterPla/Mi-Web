@@ -101,7 +101,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ═══════════ BOTONS ═══════════ */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.25rem;border:1px solid var(--línia-fort);
   font-family:var(--mono);font-size:.82rem;background:transparent;border-radius:2px;
-  transition:background .25s,color .25s,transform .3s var(--baixada),box-shadow .3s}
+  transition:background .25s,color .25s,transform .3s var(--baixada),box-shadow .3s;overflow-wrap:anywhere;max-width:100%}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--groc)}
 .btn--plena{background:var(--groc);border-color:var(--groc);color:var(--tinta)}
 .btn--plena:hover{box-shadow:4px 4px 0 var(--groc-fort)}
@@ -233,7 +233,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   font-size:.74rem;color:rgba(239,234,217,.72);transition:.25s}
 .xip:hover{border-color:var(--groc);color:#EFEAD9}
 .xip.is-actiu{background:var(--groc);color:var(--tinta);border-color:var(--groc)}
-.targetes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.targetes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
 .c-2{grid-column:span 1}
 .tarja{position:relative;height:100%;display:flex;flex-direction:column;gap:.5rem;padding:1.4rem 1.3rem 1.2rem;
   border:1px solid rgba(239,234,217,.22);border-radius:4px;background:rgba(239,234,217,.05);
@@ -317,7 +317,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .peu__botons .btn:hover{box-shadow:4px 4px 0 var(--groc)}
 .peu__botons .btn--plena{background:var(--groc);border-color:var(--groc);color:var(--tinta)}
 .peu__enllacos{list-style:none;margin:0;padding:2rem 0 0;border-top:1px solid rgba(239,234,217,.2);
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.4rem;position:relative;z-index:2}
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1.4rem;position:relative;z-index:2}
 .peu__enllacos a{font-family:var(--display);font-weight:700;font-size:1.2rem;display:inline-flex;gap:.4rem}
 .peu__enllacos a span{color:var(--groc);transition:transform .3s var(--baixada)}
 .peu__enllacos a:hover span{transform:translate(3px,-3px)}
@@ -355,6 +355,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .pistes{gap:1.2rem}
   .marca-aigua{justify-self:start}
   .barras li{grid-template-columns:74px 1fr}
+  .cap__barra{gap:.8rem}
+  .cap__extres .btn--mini{display:none}
+  .peu__botons{flex-direction:column;align-items:flex-start}
 }
 
 /* ═══════════ MOVIMENT REDUÏT ═══════════ */
