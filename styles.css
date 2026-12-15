@@ -399,6 +399,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mosset__etq{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--t??nue);background:rgba(242,194,0,.18);padding:.2rem .45rem;border-radius:3px}
 .mosset__cos{padding:0 0 1rem 1.7rem;color:var(--t??nue);font-size:.94rem}
 .mosset__cos p{margin:0}
+
+/* ????????????????????????????????
+   WIDGET GITHUB
+   ???????????????????????????????? */
+.gw{margin-top:.6rem}
+.gw-estat{font-family:var(--mono);font-size:.78rem;color:var(--t??nue);margin:0}
+.gw-estat--error{color:var(--argila)}
+.gw-dades{display:flex;gap:1.4rem;flex-wrap:wrap;margin:.4rem 0 .7rem}
+.gw-num{margin:0;font-family:var(--mono);font-size:.72rem;color:var(--t??nue);text-transform:uppercase;letter-spacing:.08em}
+.gw-num strong{display:block;font-family:var(--display);font-size:2rem;line-height:1;color:var(--text);letter-spacing:-.03em;margin-bottom:.15rem}
+.gw-link{margin:0;font-family:var(--mono);font-size:.74rem}
+.gw-link a{color:var(--groc-fort);text-decoration:underline;text-underline-offset:3px}
+.gw-link a:hover{color:var(--text)}
 /* ═══════════ RESPONSIVE ═══════════ */
 @media (max-width:980px){
   .hero__graella,.sobre__graella,.fet__cap{grid-template-columns:1fr}
