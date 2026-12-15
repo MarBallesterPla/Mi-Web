@@ -1,0 +1,13 @@
+# secretos: jamás subas esto
+.env
+.env.*
+*token*
+*secret*
+
+# basura del sistema
+.DS_Store
+Thumbs.db
+
+# temporales del editor
+*.tmp
+*.bak
