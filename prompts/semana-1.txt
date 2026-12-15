@@ -1,0 +1,6 @@
+Prompts clau (projecte web personal)
+
+- Vaig demanar revisar per què la web no carregava en GitHub Pages i vaig detectar que el CNAME apuntava malament.
+- Vaig eliminar el CNAME i publicar desde main en la URL de github.io.
+- Vaig crear .nojekyll, .gitignore i un README tècnic amb decisions d'arquitectura.
+- Vaig fer una estratègia de commits atòmics amb missatges que explican el procés.
