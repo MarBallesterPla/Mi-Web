@@ -1,14 +1,14 @@
 (() => {
   'use strict';
 
-  // EDITA SOLO ESTE TEXTO (viene de notas.txt): respuestas del bot (árbol de reglas, sin IA)
+  // EDITA ACÍ EL TEXT (ve de notas.txt): respostes del bot (arbre de regles, sense IA)
   const RESPOSTES = {
     salutacio: "Hola! Sóc l'assistent de la web de Mar Ballester Pla. Pregunta'm pels seus estudis, projectes, gustos o com contactar amb ella.",
     qui: "Sóc el bot de la web de Mar Ballester Pla. No sóc una persona: només responc amb frases que ella ha deixat preparades.",
     estudis: "Mar estudia 1r de DAM a l'IES Simarro (Xàtiva). Abans va provar Enginyeria Tècnica de Gestió de Sistemes i ara ha agafat una segona oportunitat, mosset a mosset.",
-    projectes: "Mar ha fet cursos d'Ofimàtica, Disseny Web i Multimèdia, i ara estudia Programació amb IA a 1r de DAM. També ha fet un projecte propi: una CLI per a buscar i ordenar ofertes de feina des del terminal. Pots vore-ho a la sección \"El que he fet\".",
+    projectes: "Mar ha fet cursos d'Ofimàtica, Disseny Web i Multimèdia, i ara estudia Programació amb IA a 1r de DAM. També ha fet un projecte propi: una CLI per a buscar i ordenar ofertes de feina des del terminal. Pots vore-ho a la secció \"El que he fet\".",
     gustos: "Fora de classe li agrada caminar per la natura, anar al gimnàs, passar temps amb la família, aprendre coses noves i veure sèries per a desconnectar.",
-    contacte: "Pots escriure a Mar a mar_ballester@hotmail.com. També tens l'enllaç de correu a la sección de Contacte.",
+    contacte: "Pots escriure a Mar a mar_ballester@hotmail.com. També tens l'enllaç de correu a la secció de Contacte.",
     practiques: "Mar està buscant pràctiques FCT per la zona de Xàtiva o València. Si li vols fer una proposta, el millor és escriure-li a mar_ballester@hotmail.com.",
     historia: "Mar no va encaixar en Enginyeria Tècnica de Gestió de Sistemes, però ho va prendre com una dada, no com un fracàs. Ara continua aprenent pas a pas: mosset a mosset.",
     defecte: "Això no ho tinc preparat, però pots escriure directament a Mar a mar_ballester@hotmail.com i t'ho respon ella."
