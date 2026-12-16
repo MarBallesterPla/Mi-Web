@@ -107,7 +107,7 @@
         <path d="M8 8.5h8M8 11.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
       </svg>
     </button>
-    <section class="cbot__panel" id="cbot-panel" aria-label="Xat amb l'assistent de Mar" aria-hidden="true">
+    <section class="cbot__panel" id="cbot-panel" role="dialog" aria-modal="true" aria-label="Xat amb l'assistent de Mar" aria-hidden="true">
       <div class="cbot__cap">
         <div>
           <p class="cbot__titol">Mosset</p>
@@ -189,7 +189,31 @@
     input.focus();
   });
 
+  // Focus trap: mentre el xat és obert, Tab i Shift+Tab es queden dins del panell.
+  const focusables = () => Array.from(
+    panel.querySelectorAll('button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+  ).filter((el) => el.getClientRects().length > 0);
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && arrel.classList.contains('es-obert')) tancar();
+    const obert = arrel.classList.contains('es-obert');
+    if (e.key === 'Escape' && obert) { tancar(); return; }
+    if (e.key !== 'Tab' || !obert) return;
+
+    const els = focusables();
+    if (!els.length) return;
+    const primer = els[0], ultim = els[els.length - 1];
+
+    if (!panel.contains(document.activeElement)) {
+      e.preventDefault();
+      (e.shiftKey ? ultim : primer).focus();
+      return;
+    }
+    if (e.shiftKey && document.activeElement === primer) {
+      e.preventDefault();
+      ultim.focus();
+    } else if (!e.shiftKey && document.activeElement === ultim) {
+      e.preventDefault();
+      primer.focus();
+    }
   });
 })();
