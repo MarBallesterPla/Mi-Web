@@ -39,6 +39,7 @@
     const p = normalitza(pregunta);
     if (!p) return RESPOSTES.defecte;
 
+    const stop = new Set(['que','qui','com','ets','eres','el','la','els','les','un','una','de','del','per','a','en','i','o','em','et','li','ens','us','ho','t','me','te','se','es','lo','los','las','mi','tu','su']);
     let millorTema = null;
     let millorPuntuacio = 0;
 
@@ -47,12 +48,13 @@
       for (const clau of branca.claus) {
         const c = normalitza(clau);
         if (!c) continue;
-        if (p === c) punts += 3;
-        else if (p.includes(c)) punts += 2;
+        if (p === c) punts += 4;
+        else if (p.includes(c)) punts += 3;
+        else if (c.includes(p) && p.length >= 4) punts += 2;
         else {
-          // Coincidencia por palabras sueltas
-          const paraulesClau = c.split(' ').filter(Boolean);
-          const paraulesPregunta = new Set(p.split(' '));
+          // Coincidencia por palabras sueltas (sin palabras comunes)
+          const paraulesClau = c.split(' ').filter(w => w.length > 2 && !stop.has(w));
+          const paraulesPregunta = new Set(p.split(' ').filter(w => w.length > 2 && !stop.has(w)));
           for (const paraula of paraulesClau) {
             if (paraulesPregunta.has(paraula)) punts += 1;
           }
@@ -64,7 +66,7 @@
       }
     }
 
-    if (millorTema && millorPuntuacio >= 1) return RESPOSTES[millorTema];
+    if (millorTema && millorPuntuacio >= 2) return RESPOSTES[millorTema];
     return RESPOSTES.defecte;
   };
 
