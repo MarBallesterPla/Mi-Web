@@ -422,6 +422,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mosset__cos{padding:0 0 1rem 1.7rem;color:var(--tènue);font-size:.94rem}
 .mosset__cos p{margin:0}
 
+/* Carrusel de fitxes apilades (genèric amb data-carrusel) */
+.carrusel{margin:2rem 0;padding:1.1rem;border:1px solid var(--línia);border-radius:8px;background:var(--panell)}
+.carrusel__cap{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.9rem}
+.carrusel__cap .subtitol{margin:0}
+.carrusel__botons{display:flex;gap:.4rem}
+.carrusel__boto{width:34px;height:34px;border-radius:50%;border:1px solid var(--línia-fort);background:var(--groc);color:var(--tinta);font-size:1.2rem;line-height:1;cursor:pointer}
+.carrusel__boto:hover{filter:brightness(.97)}
+.carrusel__boto:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
+.carrusel__pila{outline:none}
+.carrusel__pila:focus-visible{outline:3px solid var(--groc-fort);outline-offset:4px;border-radius:6px}
+.carrusel__fulla{display:none;flex-direction:column;gap:.75rem;cursor:pointer}
+.carrusel__fulla.is-activa{display:flex}
+.carrusel__fulla h3{margin:0}
+.carrusel__cita{margin:0;padding-left:.8rem;border-left:3px solid var(--groc-fort);font-family:var(--display);font-size:.95rem;line-height:1.5}
+.carrusel__peu{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.9rem 0 0}
+.carrusel__indicadors{display:flex;gap:.4rem}
+.carrusel__indicadors i{width:8px;height:8px;border-radius:50%;background:var(--línia-fort);opacity:.35}
+.carrusel__indicadors i.is-activa{background:var(--groc);opacity:1}
+.carrusel__comptador{font-family:var(--mono);font-size:.7rem;color:var(--tènue)}
+
 /* ————————————
    WIDGET GITHUB
    ──────────────────────────────── */
