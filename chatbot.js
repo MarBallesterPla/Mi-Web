@@ -6,7 +6,7 @@
     salutacio: "Hola! Sóc l'assistent de la web de Mar Ballester Pla. Pregunta'm pels seus estudis, projectes, gustos o com contactar amb ella.",
     qui: "Sóc el bot de la web de Mar Ballester Pla. No sóc una persona: només responc amb frases que ella ha deixat preparades.",
     estudis: "Mar estudia 1r de DAM a l'IES Simarro (Xàtiva). Abans va provar Enginyeria Tècnica de Gestió de Sistemes i ara ha agafat una segona oportunitat, mosset a mosset.",
-    projectes: "Mar ha fet cursos d'Ofimàtica, Disseny Web i Multimèdia, i ara està aprenent programació, bases de dades i desenvolupament web a 1r de DAM. Pots vore-ho a la secció \"El que he fet\".",
+    projectes: "Mar ha fet cursos d'Ofim?tica, Disseny Web i Multim?dia, i ara est? aprenent programaci? a 1r de DAM. Tamb? ha fet un projecte propi: una CLI per a buscar i ordenar ofertes de feina des del terminal. Pots vore-ho a la secci? \"El que he fet\".",
     gustos: "Fora de classe li agrada caminar per la natura, anar al gimnàs, passar temps amb la família, aprendre coses noves i veure sèries per a desconnectar.",
     contacte: "Pots escriure a Mar a mar_ballester@hotmail.com. També tens l'enllaç de correu a la secció de Contacte.",
     practiques: "Mar està buscant pràctiques FCT per la zona de Xàtiva o València. Si li vols fer una proposta, el millor és escriure-li a mar_ballester@hotmail.com.",
