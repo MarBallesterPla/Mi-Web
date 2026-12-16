@@ -252,6 +252,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .marques{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.3rem 0 0;padding:0}
 .marques li{font-family:var(--mono);font-size:.68rem;padding:.22rem .55rem;border:1px solid rgba(239,234,217,.28);border-radius:2px}
 .tarja__peu{margin-top:auto!important;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(239,234,217,.55)!important}
+.tarja__peu a{color:var(--groc);text-decoration:underline;text-underline-offset:3px}
+.tarja__peu a:hover{color:#fff}
 .buit{font-family:var(--mono);font-size:.85rem;opacity:.6;padding:2rem 0}
 
 /* ═══════════ M'AGRADA ═══════════ */
