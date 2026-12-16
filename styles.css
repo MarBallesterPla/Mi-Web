@@ -384,8 +384,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .embed-facada::before{content:"";width:88px;height:88px;flex:none;border-radius:4px;background:var(--portada) center/cover no-repeat;
   box-shadow:0 5px 14px rgba(0,0,0,.28);transition:transform .3s var(--baixada)}
 .embed-facada:hover::before{transform:scale(1.03)}
-.embed-facada[data-tipo="spotify"]{--portada:url('media/embed-spotify.svg')}
-.embed-facada[data-tipo="youtube"]{--portada:url('media/embed-youtube.svg')}
+.embed-facada[data-portada="musica"]{--portada:url('media/embed-spotify.svg')}
+.embed-facada[data-portada="cinema"]{--portada:url('media/embed-cinema.svg')}
+.embed-facada[data-portada="series"]{--portada:url('media/embed-series.svg')}
+.embed-facada[data-portada="videojoc"]{--portada:url('media/embed-videojoc.svg')}
 .embed-facada[data-titol*="Disco"]::before{filter:hue-rotate(210deg) saturate(1.3)}
 .embed-facada__icona{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--groc);color:var(--tinta);font-size:1rem;flex:none;border:1px solid var(--groc-fort);margin-left:auto}
 .embed-facada__text{display:flex;flex-direction:column;gap:.2rem}
