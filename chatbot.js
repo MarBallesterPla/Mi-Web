@@ -85,7 +85,7 @@
     .cbot__missatges{padding:.9rem;overflow:auto;display:flex;flex-direction:column;gap:.65rem;min-height:180px;background:var(--fons,#F4F0E4)}
     .cbot__msg{max-width:88%;padding:.7rem .8rem;border-radius:10px;font-size:.9rem;line-height:1.45;border:1px solid var(--línia,rgba(28,38,32,.18))}
     .cbot__msg--bot{align-self:flex-start;background:var(--panell,#FBF8F0)}
-    .cbot__msg--tu{align-self:flex-end;background:color-mix(in srgb,var(--groc,#F2C200) 28%,white);border-color:color-mix(in srgb,var(--groc,#F2C200) 55%,rgba(28,38,32,.18))}
+    .cbot__msg--tu{align-self:flex-end;background:color-mix(in srgb,var(--groc,#F2C200) 28%,var(--panell,#FBF8F0));border-color:color-mix(in srgb,var(--groc,#F2C200) 55%,var(--línia,rgba(28,38,32,.18)))}
     .cbot__rapides{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 .9rem .75rem;background:var(--fons,#F4F0E4)}
     .cbot__rapida{font:500 .72rem/1 var(--mono,monospace);padding:.45rem .6rem;border-radius:999px;border:1px solid var(--línia,rgba(28,38,32,.18));background:var(--panell,#FBF8F0);cursor:pointer;color:var(--text,#1C2620)}
     .cbot__rapida:hover{background:color-mix(in srgb,var(--groc,#F2C200) 20%,var(--panell,#FBF8F0))}
