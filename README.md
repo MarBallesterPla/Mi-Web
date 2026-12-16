@@ -10,7 +10,7 @@ Publicada en GitHub Pages: https://marballesterpla.github.io/Mi-Web/
 - `chatbot.js` → chatbot-arbre de contacte (sense IA, sense xarxa) amb respostes preparades.
 - `api.js` → widget de GitHub (API pública, sense clau) amb mètriques en directe.
 - `embed-facada.js` → càrrega diferida de Spotify/YouTube (click-to-load, sense cookies fins al clic).
-- `media/` → recursos propis (SVG/il·lustracions) i carpetes per a fotos/llibres.
+- `media/` → recursos propis: `fotos/`, `llibres/`, `poesia/`, `embeds/` i il·lustracions SVG.
 
 ## Decisions d'arquitectura
 1. **Tokens CSS en lloc de colors solts** → el mode fosc canvia de cop sense tocar cada regla.
