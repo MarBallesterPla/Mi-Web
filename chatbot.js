@@ -1,17 +1,17 @@
 (() => {
   'use strict';
 
-  // EDITA SOLO ESTE TEXTO (viene de notas.txt): respuestas del bot (?rbol de reglas, sin IA)
+  // EDITA SOLO ESTE TEXTO (viene de notas.txt): respuestas del bot (árbol de reglas, sin IA)
   const RESPOSTES = {
-    salutacio: "Hola! S?c l'assistent de la web de Mar Ballester Pla. Pregunta'm pels seus estudis, projectes, gustos o com contactar amb ella.",
-    qui: "S?c el bot de la web de Mar Ballester Pla. No s?c una persona: nom?s responc amb frases que ella ha deixat preparades.",
-    estudis: "Mar estudia 1r de DAM a l'IES Simarro (X?tiva). Abans va provar Enginyeria T?cnica de Gesti? de Sistemes i ara ha agafat una segona oportunitat, mosset a mosset.",
-    projectes: "Mar ha fet cursos d'Ofim?tica, Disseny Web i Multim?dia, i ara estudia Programaci? amb IA a 1r de DAM. Tamb? ha fet un projecte propi: una CLI per a buscar i ordenar ofertes de feina des del terminal. Pots vore-ho a la secci? \"El que he fet\".",
-    gustos: "Fora de classe li agrada caminar per la natura, anar al gimn?s, passar temps amb la fam?lia, aprendre coses noves i veure s?ries per a desconnectar.",
-    contacte: "Pots escriure a Mar a mar_ballester@hotmail.com. Tamb? tens l'enlla? de correu a la secci? de Contacte.",
-    practiques: "Mar est? buscant pr?ctiques FCT per la zona de X?tiva o Val?ncia. Si li vols fer una proposta, el millor ?s escriure-li a mar_ballester@hotmail.com.",
-    historia: "Mar no va encaixar en Enginyeria T?cnica de Gesti? de Sistemes, per? ho va prendre com una dada, no com un frac?s. Ara continua aprenent pas a pas: mosset a mosset.",
-    defecte: "Aix? no ho tinc preparat, per? pots escriure directament a Mar a mar_ballester@hotmail.com i t'ho respon ella."
+    salutacio: "Hola! Sóc l'assistent de la web de Mar Ballester Pla. Pregunta'm pels seus estudis, projectes, gustos o com contactar amb ella.",
+    qui: "Sóc el bot de la web de Mar Ballester Pla. No sóc una persona: només responc amb frases que ella ha deixat preparades.",
+    estudis: "Mar estudia 1r de DAM a l'IES Simarro (Xàtiva). Abans va provar Enginyeria Tècnica de Gestió de Sistemes i ara ha agafat una segona oportunitat, mosset a mosset.",
+    projectes: "Mar ha fet cursos d'Ofimàtica, Disseny Web i Multimèdia, i ara estudia Programació amb IA a 1r de DAM. També ha fet un projecte propi: una CLI per a buscar i ordenar ofertes de feina des del terminal. Pots vore-ho a la sección \"El que he fet\".",
+    gustos: "Fora de classe li agrada caminar per la natura, anar al gimnàs, passar temps amb la família, aprendre coses noves i veure sèries per a desconnectar.",
+    contacte: "Pots escriure a Mar a mar_ballester@hotmail.com. També tens l'enllaç de correu a la sección de Contacte.",
+    practiques: "Mar està buscant pràctiques FCT per la zona de Xàtiva o València. Si li vols fer una proposta, el millor és escriure-li a mar_ballester@hotmail.com.",
+    historia: "Mar no va encaixar en Enginyeria Tècnica de Gestió de Sistemes, però ho va prendre com una dada, no com un fracàs. Ara continua aprenent pas a pas: mosset a mosset.",
+    defecte: "Això no ho tinc preparat, però pots escriure directament a Mar a mar_ballester@hotmail.com i t'ho respon ella."
   };
 
   // Palabras clave por tema (valenciano/castellano). El bot elige la respuesta, no genera texto.
@@ -73,25 +73,25 @@
   const estil = document.createElement('style');
   estil.textContent = `
     .cbot{position:fixed;right:1rem;bottom:1rem;z-index:80;font-family:var(--cos,system-ui,sans-serif);color:var(--text,#1C2620)}
-    .cbot__boto{width:56px;height:56px;border-radius:50%;border:1px solid var(--l?nia-fort,rgba(28,38,32,.85));background:var(--groc,#F2C200);color:var(--tinta,#1C2620);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.12);cursor:pointer}
+    .cbot__boto{width:56px;height:56px;border-radius:50%;border:1px solid var(--línia-fort,rgba(28,38,32,.85));background:var(--groc,#F2C200);color:var(--tinta,#1C2620);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.12);cursor:pointer}
     .cbot__boto:hover{transform:translate(-2px,-2px)}
     .cbot__boto:focus-visible,.cbot__tanca:focus-visible,.cbot__enviar:focus-visible,.cbot__input:focus-visible,.cbot__rapida:focus-visible{outline:3px solid var(--groc-fort,#B8860B);outline-offset:2px}
-    .cbot__panel{position:absolute;right:0;bottom:72px;width:min(360px,calc(100vw - 2rem));max-height:min(70vh,560px);background:var(--panell,#FBF8F0);border:1px solid var(--l?nia,rgba(28,38,32,.18));border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.16);display:none;overflow:hidden}
+    .cbot__panel{position:absolute;right:0;bottom:72px;width:min(360px,calc(100vw - 2rem));max-height:min(70vh,560px);background:var(--panell,#FBF8F0);border:1px solid var(--línia,rgba(28,38,32,.18));border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.16);display:none;overflow:hidden}
     .cbot.es-obert .cbot__panel{display:flex;flex-direction:column}
-    .cbot__cap{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.85rem 1rem;background:var(--groc,#F2C200);color:var(--tinta,#1C2620);border-bottom:1px solid var(--l?nia,rgba(28,38,32,.18))}
+    .cbot__cap{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.85rem 1rem;background:var(--groc,#F2C200);color:var(--tinta,#1C2620);border-bottom:1px solid var(--línia,rgba(28,38,32,.18))}
     .cbot__titol{margin:0;font:700 .95rem/1.2 var(--display,Georgia,serif)}
     .cbot__sub{margin:.15rem 0 0;font:.72rem/1.2 var(--mono,monospace);opacity:.85}
     .cbot__tanca{border:1px solid rgba(28,38,32,.25);background:transparent;color:inherit;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1.1rem;line-height:1}
     .cbot__missatges{padding:.9rem;overflow:auto;display:flex;flex-direction:column;gap:.65rem;min-height:180px;background:var(--fons,#F4F0E4)}
-    .cbot__msg{max-width:88%;padding:.7rem .8rem;border-radius:10px;font-size:.9rem;line-height:1.45;border:1px solid var(--l?nia,rgba(28,38,32,.18))}
+    .cbot__msg{max-width:88%;padding:.7rem .8rem;border-radius:10px;font-size:.9rem;line-height:1.45;border:1px solid var(--línia,rgba(28,38,32,.18))}
     .cbot__msg--bot{align-self:flex-start;background:var(--panell,#FBF8F0)}
     .cbot__msg--tu{align-self:flex-end;background:color-mix(in srgb,var(--groc,#F2C200) 28%,white);border-color:color-mix(in srgb,var(--groc,#F2C200) 55%,rgba(28,38,32,.18))}
     .cbot__rapides{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 .9rem .75rem;background:var(--fons,#F4F0E4)}
-    .cbot__rapida{font:500 .72rem/1 var(--mono,monospace);padding:.45rem .6rem;border-radius:999px;border:1px solid var(--l?nia,rgba(28,38,32,.18));background:var(--panell,#FBF8F0);cursor:pointer;color:var(--text,#1C2620)}
+    .cbot__rapida{font:500 .72rem/1 var(--mono,monospace);padding:.45rem .6rem;border-radius:999px;border:1px solid var(--línia,rgba(28,38,32,.18));background:var(--panell,#FBF8F0);cursor:pointer;color:var(--text,#1C2620)}
     .cbot__rapida:hover{background:color-mix(in srgb,var(--groc,#F2C200) 20%,var(--panell,#FBF8F0))}
-    .cbot__form{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--l?nia,rgba(28,38,32,.18));background:var(--panell,#FBF8F0)}
-    .cbot__input{flex:1;min-width:0;padding:.7rem .75rem;border:1px solid var(--l?nia,rgba(28,38,32,.18));border-radius:8px;background:var(--fons,#F4F0E4);color:var(--text,#1C2620);font:inherit;font-size:.9rem}
-    .cbot__enviar{padding:.7rem .9rem;border-radius:8px;border:1px solid var(--l?nia-fort,rgba(28,38,32,.85));background:var(--groc,#F2C200);color:var(--tinta,#1C2620);font:600 .82rem/1 var(--mono,monospace);cursor:pointer}
+    .cbot__form{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--línia,rgba(28,38,32,.18));background:var(--panell,#FBF8F0)}
+    .cbot__input{flex:1;min-width:0;padding:.7rem .75rem;border:1px solid var(--línia,rgba(28,38,32,.18));border-radius:8px;background:var(--fons,#F4F0E4);color:var(--text,#1C2620);font:inherit;font-size:.9rem}
+    .cbot__enviar{padding:.7rem .9rem;border-radius:8px;border:1px solid var(--línia-fort,rgba(28,38,32,.85));background:var(--groc,#F2C200);color:var(--tinta,#1C2620);font:600 .82rem/1 var(--mono,monospace);cursor:pointer}
     .cbot__enviar:hover{filter:brightness(.98)}
     @media (max-width:480px){.cbot__panel{width:calc(100vw - 2rem);max-height:65vh}}
     @media (prefers-reduced-motion:reduce){.cbot__boto:hover{transform:none}}
@@ -113,13 +113,13 @@
           <p class="cbot__titol">Mosset</p>
           <p class="cbot__sub">assistent de la web de Mar</p>
         </div>
-        <button class="cbot__tanca" type="button" aria-label="Tancar el xat">?</button>
+        <button class="cbot__tanca" type="button" aria-label="Tancar el xat">×</button>
       </div>
       <div class="cbot__missatges" aria-live="polite" aria-relevant="additions"></div>
-      <div class="cbot__rapides" aria-label="Preguntes r?pides">
-        <button type="button" class="cbot__rapida" data-pregunta="Qu? estudies?">Estudis</button>
+      <div class="cbot__rapides" aria-label="Preguntes ràpides">
+        <button type="button" class="cbot__rapida" data-pregunta="Què estudies?">Estudis</button>
         <button type="button" class="cbot__rapida" data-pregunta="Quins projectes tens?">Projectes</button>
-        <button type="button" class="cbot__rapida" data-pregunta="Qu? t'agrada?">Gustos</button>
+        <button type="button" class="cbot__rapida" data-pregunta="Què t'agrada?">Gustos</button>
         <button type="button" class="cbot__rapida" data-pregunta="Com et puc contactar?">Contacte</button>
       </div>
       <form class="cbot__form">
