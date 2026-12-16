@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Il·lustració pròpia d'un caminant amb petjades cap al mar i esteles a l'aigua">
+  <defs>
+    <linearGradient id="cel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3D79A"/>
+      <stop offset="100%" stop-color="#E7B96A"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#cel)"/>
+  <circle cx="480" cy="90" r="38" fill="#FFF6D8" opacity=".9"/>
+  <path d="M0 230 L100 170 L180 215 L270 150 L360 210 L470 165 L560 215 L640 180 L640 260 L0 260 Z" fill="#8F9B6E" opacity=".7"/>
+  <rect x="0" y="250" width="640" height="110" fill="#2F5D46"/>
+  <!-- petjades -->
+  <g fill="#F4F0E4" opacity=".85">
+    <ellipse cx="120" cy="300" rx="9" ry="5" transform="rotate(-20 120 300)"/>
+    <ellipse cx="165" cy="292" rx="9" ry="5" transform="rotate(15 165 292)"/>
+    <ellipse cx="215" cy="300" rx="9" ry="5" transform="rotate(-20 215 300)"/>
+    <ellipse cx="265" cy="292" rx="9" ry="5" transform="rotate(15 265 292)"/>
+  </g>
+  <!-- esteles al mar -->
+  <path d="M340 330 C400 318, 470 318, 540 328" fill="none" stroke="#F4F0E4" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <path d="M360 344 C420 334, 480 334, 560 342" fill="none" stroke="#F4F0E4" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+  <!-- caminant -->
+  <circle cx="295" cy="222" r="10" fill="#1C2620"/>
+  <path d="M295 232 L295 268 M295 268 L280 296 M295 268 L312 294 M295 240 L275 258 M295 240 L318 254" fill="none" stroke="#1C2620" stroke-width="6" stroke-linecap="round"/>
+</svg>

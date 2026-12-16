@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Il·lustració pròpia d'un bosc daurat amb dos camins que es bifurquen">
+  <defs>
+    <linearGradient id="cel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7E7A6"/>
+      <stop offset="100%" stop-color="#F2C200"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#cel)"/>
+  <circle cx="500" cy="80" r="40" fill="#FFF6C9" opacity=".9"/>
+  <path d="M0 250 L70 150 L130 210 L210 120 L290 200 L370 130 L450 210 L540 150 L640 220 L640 360 L0 360 Z" fill="#A8B86A"/>
+  <path d="M0 290 L80 210 L160 260 L250 190 L340 260 L430 200 L540 270 L640 220 L640 360 L0 360 Z" fill="#7A8F46"/>
+  <!-- els dos camins -->
+  <path d="M300 360 C300 310, 290 280, 250 250 S200 210, 170 190" fill="none" stroke="#F4F0E4" stroke-width="14" stroke-linecap="round" stroke-dasharray="18 16" opacity=".9"/>
+  <path d="M320 360 C340 310, 370 280, 430 250 S500 210, 540 190" fill="none" stroke="#F4F0E4" stroke-width="14" stroke-linecap="round" stroke-dasharray="18 16" opacity=".75"/>
+</svg>

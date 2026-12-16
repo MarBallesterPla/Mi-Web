@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Il·lustració pròpia d'una brúixola amb les lletres IF al centre">
+  <defs>
+    <radialGradient id="fons" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#24405c"/>
+      <stop offset="100%" stop-color="#0e1a28"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#fons)"/>
+  <circle cx="320" cy="180" r="130" fill="none" stroke="#F2C200" stroke-opacity=".55" stroke-width="3"/>
+  <circle cx="320" cy="180" r="104" fill="none" stroke="#F4F0E4" stroke-opacity=".2"/>
+  <path d="M320 50 L332 168 L320 180 L308 168 Z" fill="#F2C200"/>
+  <path d="M320 310 L332 192 L320 180 L308 192 Z" fill="#F4F0E4" opacity=".65"/>
+  <path d="M190 180 L308 168 L320 180 L308 192 Z" fill="#8FBF9F" opacity=".7"/>
+  <path d="M450 180 L332 168 L320 180 L332 192 Z" fill="#8FBF9F" opacity=".45"/>
+  <circle cx="320" cy="180" r="12" fill="#0e1a28" stroke="#F2C200" stroke-width="3"/>
+  <text x="320" y="185" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" letter-spacing="4" fill="#F4F0E4">IF</text>
+  <text x="320" y="340" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" letter-spacing="3" fill="#F2C200" opacity=".8">KIPLING · 1910</text>
+</svg>
