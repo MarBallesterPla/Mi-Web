@@ -1,4 +1,4 @@
 ﻿Portada del llibre:
-- La portada actual és una il·lustració pròpia en SVG: el-perfum-portada.svg.
-- Si tens una foto del teu exemplar, guarda-la ací en .webp/.jpg (p. ex. el-perfum.webp),
-  optimitza-la amb https://squoosh.app i substitueix la ruta a index.html, amb un alt descriptiu.
+- La portada actual és una foto pròpia del meu exemplar: el-perfum.jpg.
+- Si la vols substituir, guarda la nova ací en .webp/.jpg, optimitza-la amb
+  https://squoosh.app (qualitat 60-75) i canvia la ruta i l'alt a index.html.
