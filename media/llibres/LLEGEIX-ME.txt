@@ -1,4 +1,4 @@
 ﻿Portada del llibre:
-- Guarda ací una foto del teu exemplar (foto pròpia) en .webp/.jpg.
-- Nom exemple: el-perfum.webp
-- Optimitza-la amb https://squoosh.app i afegeix alt descriptiu a index.html.
+- La portada actual és una il·lustració pròpia en SVG: el-perfum-portada.svg.
+- Si tens una foto del teu exemplar, guarda-la ací en .webp/.jpg (p. ex. el-perfum.webp),
+  optimitza-la amb https://squoosh.app i substitueix la ruta a index.html, amb un alt descriptiu.

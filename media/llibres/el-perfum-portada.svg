@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 660" role="img" aria-label="Portada il·lustrada per a El perfum: una ampolla d'àmbar amb una gota daurada sobre un fons bru">
+  <defs>
+    <linearGradient id="fons" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a1d0e"/>
+      <stop offset="55%" stop-color="#6b4f22"/>
+      <stop offset="100%" stop-color="#1c150b"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2C200" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#F2C200" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vidre" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C98A2B"/>
+      <stop offset="45%" stop-color="#8A5316"/>
+      <stop offset="100%" stop-color="#4A2B0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="440" height="660" fill="url(#fons)"/>
+  <circle cx="220" cy="205" r="150" fill="url(#halo)"/>
+  <circle cx="220" cy="205" r="26" fill="#FFF3C4" opacity=".9"/>
+
+  <!-- ones d'olor que pugen de l'ampolla -->
+  <path d="M120 330 C 90 270, 150 240, 120 180 S 150 90, 130 50" fill="none" stroke="#F2C200" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+  <path d="M320 330 C 350 270, 290 240, 320 180 S 290 90, 310 50" fill="none" stroke="#F2C200" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+
+  <!-- ampolla -->
+  <rect x="188" y="248" width="64" height="46" rx="5" fill="#3a2a16" stroke="#F2C200" stroke-opacity=".55" stroke-width="2"/>
+  <rect x="196" y="226" width="48" height="26" rx="3" fill="#F2C200" opacity=".85"/>
+  <path d="M220 214 C 210 232, 208 236, 208 242 A 12 12 0 0 0 232 242 C 232 236, 230 232, 220 214 Z" fill="#FFF3C4" opacity=".9"/>
+  <rect x="138" y="292" width="164" height="178" rx="20" fill="url(#vidre)" stroke="#F2C200" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="156" y="312" width="18" height="126" rx="9" fill="#FFF3C4" opacity=".28"/>
+  <rect x="138" y="292" width="164" height="30" rx="12" fill="#2a1d0e" opacity=".45"/>
+
+  <!-- títol i autor -->
+  <text x="220" y="526" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" letter-spacing="-1" fill="#F4F0E4">EL PERFUM</text>
+  <line x1="160" y1="548" x2="280" y2="548" stroke="#F2C200" stroke-width="2"/>
+  <text x="220" y="578" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" letter-spacing="4" fill="#F2C200">PATRICK SÜSKIND</text>
+</svg>
