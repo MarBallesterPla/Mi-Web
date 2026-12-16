@@ -640,11 +640,13 @@
         <button class="btn" id="copiar" type="button" data-correu="mar_ballester@hotmail.com">Copiar el correu</button>
       </div>
 
-      <!-- Formulari de contacte (Web3Forms). Per activar-lo: crea una clau gratis a https://web3forms.com i pega-la ací baix en value="". -->
+      <!-- Formulari de contacte (Web3Forms). La clau d'accés és pública: funciona com a àlies del correu. -->
       <form class="formulari" id="formulari-contacte" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="POSA_ACI_LA_TEUA_CLAU_WEB3FORMS">
+        <input type="hidden" name="access_key" value="96047375-99bb-42cc-9a02-02e44af99eee">
         <input type="hidden" name="subject" value="Nou missatge des de la web de Mar Ballester">
         <input type="hidden" name="from_name" value="Web de Mar Ballester">
+        <!-- Anti-spam: si un bot el marca, Web3Forms descarta l'enviament -->
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="formulari__camp">
           <span>Nom</span>
           <input type="text" name="name" required autocomplete="name" placeholder="Com et dius?">
