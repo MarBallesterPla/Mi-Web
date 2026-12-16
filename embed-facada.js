@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   "use strict";
 
   // Click-to-load: no se crea el iframe (ni se cargan cookies de terceros) hasta que el usuario lo pide.
