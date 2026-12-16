@@ -1,4 +1,4 @@
 ﻿Portada del llibre:
 - Guarda ací una foto del teu exemplar (foto pròpia) en .webp/.jpg.
-- Nom exemple: projecte-hail-mary.webp
+- Nom exemple: el-perfum.webp
 - Optimitza-la amb https://squoosh.app i afegeix alt descriptiu a index.html.

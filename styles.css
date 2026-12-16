@@ -365,7 +365,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* Llibre (tapa visual, sense imatge externa) */
 .llindar__llibre{display:flex;justify-content:flex-start;padding:.5rem 0}
 .llindar__llibre-tapa{margin:0;width:min(220px,70%);min-height:280px;padding:1.4rem 1rem;border-radius:2px 6px 6px 2px;
-  background:linear-gradient(160deg,#1f3a5f,#2C4A6E 45%,#162b45);color:#F4F0E4;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(160deg,#3a2a16,#6b4f22 45%,#2a1d0e);color:#F4F0E4;display:flex;flex-direction:column;justify-content:space-between;
   box-shadow:8px 10px 0 -4px rgba(28,38,32,.2), 0 18px 30px -18px rgba(0,0,0,.45);border-left:10px solid rgba(242,194,0,.75);position:relative}
 .llindar__llibre-tapa::after{content:"";position:absolute;top:0;bottom:0;left:10px;width:1px;background:rgba(255,255,255,.15)}
 .llindar__llibre-titol{font-family:var(--display);font-size:1.8rem;line-height:.95;font-weight:800;letter-spacing:-.03em}
