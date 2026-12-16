@@ -14,7 +14,7 @@
     defecte: "Això no ho tinc preparat, però pots escriure directament a Mar a mar_ballester@hotmail.com i t'ho respon ella."
   };
 
-  // Palabras clave por tema (valenciano/castellano). El bot elige la respuesta, no genera texto.
+  // Paraules clau per tema (valencià/castellà). El bot tria la resposta, no genera text.
   const RAMAS = [
     { tema: 'salutacio', claus: ['hola', 'bon dia', 'bona vesprada', 'bona nit', 'bones', 'hey', 'ei', 'hello', 'hi'] },
     { tema: 'qui', claus: ['qui ets', 'quien eres', 'que eres', 'que ets', 'bot', 'assistent', 'asistente'] },
@@ -52,7 +52,7 @@
         else if (p.includes(c)) punts += 3;
         else if (c.includes(p) && p.length >= 4) punts += 2;
         else {
-          // Coincidencia por palabras sueltas (sin palabras comunes)
+          // Coincidència per paraules soltes (sense paraules comunes)
           const paraulesClau = c.split(' ').filter(w => w.length > 2 && !stop.has(w));
           const paraulesPregunta = new Set(p.split(' ').filter(w => w.length > 2 && !stop.has(w)));
           for (const paraula of paraulesClau) {

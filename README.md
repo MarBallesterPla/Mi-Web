@@ -3,18 +3,18 @@
 Web personal de marca de Mar Ballester Pla.
 Publicada en GitHub Pages: https://marballesterpla.github.io/Mi-Web/
 
-## Ficheros
-- `index.html` → estructura semántica (header, nav, main, secciones, footer).
-- `styles.css` → tokens CSS, paleta y tipografías (Fraunces / Hanken / Plex Mono), modo día/noche.
-- `script.js` → menú móvil, filtro de tarjetas y tema con localStorage.
-- `chatbot.js` → chatbot-árbol de contacto (sin IA, sin red) con respuestas preparadas.
-- `api.js` → widget de GitHub (API pública, sin clave) con métricas en directo.
-- `embed-facada.js` → carga diferida de Spotify/YouTube (click-to-load, sin cookies hasta el clic).
-- `media/` → recursos propios (SVG/ilustraciones) y carpetas para fotos/libros.
+## Fitxers
+- `index.html` → estructura semàntica (header, nav, main, seccions, footer).
+- `styles.css` → tokens CSS, paleta i tipografies (Fraunces / Hanken / Plex Mono), mode dia/nit.
+- `script.js` → menú mòbil, filtre de targetes i tema amb localStorage.
+- `chatbot.js` → chatbot-arbre de contacte (sense IA, sense xarxa) amb respostes preparades.
+- `api.js` → widget de GitHub (API pública, sense clau) amb mètriques en directe.
+- `embed-facada.js` → càrrega diferida de Spotify/YouTube (click-to-load, sense cookies fins al clic).
+- `media/` → recursos propis (SVG/il·lustracions) i carpetes per a fotos/llibres.
 
-## Decisiones de arquitectura
-1. **Tokens CSS en vez de colores sueltos** → el modo oscuro cambia de golpe sin tocar cada regla.
-2. **Publicar desde `main` sin CNAME** → el CNAME apuntaba a un dominio que no resolvía y la web no cargaba; la URL de github.io funciona sin configuración extra.
+## Decisions d'arquitectura
+1. **Tokens CSS en lloc de colors solts** → el mode fosc canvia de cop sense tocar cada regla.
+2. **Publicar des de `main` sense CNAME** → el CNAME apuntava a un domini que no resolia i la web no carregava; la URL de github.io funciona sense configuració extra.
 
-## Cómo se publica
-GitHub Pages desde la rama `main`, carpeta raíz (`/`), con `.nojekyll` para publicar la web tal cual.
+## Com es publica
+GitHub Pages des de la rama `main`, carpeta arrel (`/`), amb `.nojekyll` per publicar la web tal qual.

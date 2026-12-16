@@ -4,13 +4,13 @@
 
 
 
-  // Widget GitHub (API pública, sin clave). Recarga automática desactivada (0) para evitar rate limit.
+  // Widget GitHub (API pública, sense clau). Recàrrega automàtica desactivada (0) per evitar el límit de peticions.
 
   const USUARI = "MarBallesterPla";
 
   const URL = `https://api.github.com/users/${USUARI}`;
 
-  const REFRESC_MS = 0; // 0 = sin recarga automática
+  const REFRESC_MS = 0; // 0 = sense recàrrega automàtica
 
 
 
@@ -88,7 +88,7 @@
 
 
 
-// Formulari de contacte (Web3Forms) amb validació y mensaje de ?xito/error.
+// Formulari de contacte (Web3Forms) amb validació i missatge d'èxit/error.
 
 (() => {
 

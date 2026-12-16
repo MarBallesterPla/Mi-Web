@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  // Click-to-load: no se crea el iframe (ni se cargan cookies de terceros) hasta que el usuario lo pide.
+  // Click-to-load: no es crea l'iframe (ni es carreguen cookies de tercers) fins que l'usuari ho demana.
   const creaIframe = (btn) => {
     const src = btn.dataset.src;
     const tipo = btn.dataset.tipo || "youtube";
@@ -36,5 +36,5 @@
     creaIframe(btn);
   });
 
-  // Accesible con teclado: el botón ya es <button>, Enter/Space funcionan por defecto.
+  // Accessible amb teclat: el botó ja és <button>, Enter/Espai funcionen per defecte.
 })();
