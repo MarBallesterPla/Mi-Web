@@ -3,11 +3,12 @@
 
   // EDITA ACÍ EL TEXT (ve de notas.txt): respostes del bot (arbre de regles, sense IA)
   const RESPOSTES = {
-    salutacio: "Hola! Sóc l'assistent de la web de Mar Ballester Pla. Pregunta'm pels seus estudis, projectes, gustos o com contactar amb ella.",
+    salutacio: "Hola! Sóc l'assistent de la web de Mar Ballester Pla. Pregunta'm pels seus estudis, projectes, gustos, llibres o com contactar amb ella.",
     qui: "Sóc el bot de la web de Mar Ballester Pla. No sóc una persona: només responc amb frases que ella ha deixat preparades.",
     estudis: "Mar estudia 1r de DAM a l'IES Simarro (Xàtiva). Abans va provar Enginyeria Tècnica de Gestió de Sistemes i ara ha agafat una segona oportunitat, mosset a mosset.",
     projectes: "Mar ha fet cursos d'Ofimàtica, Disseny Web i Multimèdia, i ara estudia Programació amb IA a 1r de DAM. També ha fet un projecte propi: una CLI per a buscar i ordenar ofertes de feina des del terminal. Pots vore-ho a la secció \"El que he fet\".",
-    gustos: "Fora de classe li agrada caminar per la natura, anar al gimnàs, passar temps amb la família, aprendre coses noves i veure sèries per a desconnectar.",
+    llibres: "El seu llibre dels llindars és El perfum, de Patrick Süskind: li va fer percebre el món a través d'un sentit al qual no solem prestar atenció. Pots llegir-ne un tros a la secció \"Els llindars\".",
+    gustos: "Fora de classe li agrada caminar per la natura, anar al gimnàs, passar temps amb la família i aprendre coses noves. En música, li agrada Stevie Wonder, el funk i el soul dels 70 i el disco dels 80; en cinema, Project Hail Mary i El Senyor dels Anells; i en sèries, Reacher i The Wheel of Time.",
     contacte: "Pots escriure a Mar a mar_ballester@hotmail.com. També tens l'enllaç de correu a la secció de Contacte.",
     practiques: "Mar està buscant pràctiques FCT per la zona de Xàtiva o València. Si li vols fer una proposta, el millor és escriure-li a mar_ballester@hotmail.com.",
     historia: "Mar no va encaixar en Enginyeria Tècnica de Gestió de Sistemes, però ho va prendre com una dada, no com un fracàs. Ara continua aprenent pas a pas: mosset a mosset.",
@@ -20,7 +21,8 @@
     { tema: 'qui', claus: ['qui ets', 'quien eres', 'que eres', 'que ets', 'bot', 'assistent', 'asistente'] },
     { tema: 'estudis', claus: ['estudia', 'estudies', 'estudiar', 'dam', 'simarro', 'cicle', 'ciclo', 'clase', 'classe', 'formacio', 'formacion', 'programacio', 'programacion'] },
     { tema: 'projectes', claus: ['projecte', 'proyecto', 'proyectos', 'projectes', 'fet', 'hecho', 'portfolio', 'portafoli', 'web', 'cursos', 'curso', 'ofimatica', 'multimedia', 'disseny', 'diseno', 'cli', 'busca', 'feina'] },
-    { tema: 'gustos', claus: ['agrada', 'gusta', 'gustos', 'aficions', 'aficiones', 'natura', 'naturaleza', 'gimnas', 'gym', 'series', 'serie', 'familia', 'apren', 'hobby'] },
+    { tema: 'llibres', claus: ['llibre', 'libro', 'perfum', 'perfume', 'suskind', 'lectura', 'llegir', 'novela', 'novella'] },
+    { tema: 'gustos', claus: ['agrada', 'gusta', 'gustos', 'aficions', 'aficiones', 'natura', 'naturaleza', 'gimnas', 'gym', 'series', 'serie', 'familia', 'apren', 'hobby', 'musica', 'stevie', 'wonder', 'funk', 'soul', 'disco', 'pelicula', 'cine', 'reacher', 'wheel', 'anells', 'hail mary', 'journey'] },
     { tema: 'contacte', claus: ['contacte', 'contacto', 'correu', 'correo', 'email', 'mail', 'escriure', 'escribir', 'contactar', 'missatge', 'mensaje'] },
     { tema: 'practiques', claus: ['practiques', 'practicas', 'fct', 'trabajo', 'traball', 'empresa', 'contractar', 'contratar'] },
     { tema: 'historia', claus: ['historia', 'abans', 'antes', 'enginyeria', 'ingenieria', 'segona oportunitat', 'segunda oportunidad', 'fracas', 'fracaso', 'canvi', 'cambio'] }
@@ -49,7 +51,7 @@
         const c = normalitza(clau);
         if (!c) continue;
         if (p === c) punts += 4;
-        else if (p.includes(c)) punts += 3;
+        else if (new RegExp('\\b' + c + '\\b').test(p)) punts += 3;
         else if (c.includes(p) && p.length >= 4) punts += 2;
         else {
           // Coincidència per paraules soltes (sense paraules comunes)
@@ -120,6 +122,7 @@
         <button type="button" class="cbot__rapida" data-pregunta="Què estudies?">Estudis</button>
         <button type="button" class="cbot__rapida" data-pregunta="Quins projectes tens?">Projectes</button>
         <button type="button" class="cbot__rapida" data-pregunta="Què t'agrada?">Gustos</button>
+        <button type="button" class="cbot__rapida" data-pregunta="Quin és el teu llibre favorit?">Llibre</button>
         <button type="button" class="cbot__rapida" data-pregunta="Com et puc contactar?">Contacte</button>
       </div>
       <form class="cbot__form">
