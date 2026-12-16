@@ -5,9 +5,9 @@ Publicada en GitHub Pages: https://marballesterpla.github.io/Mi-Web/
 
 ## Ficheros
 - `index.html` → estructura semántica (header, nav, main, secciones, footer).
-- `style.css` → tokens CSS, paleta y tipografías (Fraunces / Hanken / Plex Mono), modo día/noche.
+- `styles.css` → tokens CSS, paleta y tipografías (Fraunces / Hanken / Plex Mono), modo día/noche.
 - `script.js` → menú móvil, filtro de tarjetas y tema con localStorage.
-- `chatbot.js` → chatbot-?rbol de contacto (sin IA, sin red) con respuestas preparadas.
+- `chatbot.js` → chatbot-árbol de contacto (sin IA, sin red) con respuestas preparadas.
 - `api.js` → widget de GitHub (API pública, sin clave) con métricas en directo.
 - `embed-facada.js` → carga diferida de Spotify/YouTube (click-to-load, sin cookies hasta el clic).
 - `media/` → recursos propios (SVG/ilustraciones) y carpetas para fotos/libros.
