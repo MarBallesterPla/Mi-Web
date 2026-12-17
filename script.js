@@ -166,7 +166,8 @@
           }, 1200);
         }
       };
-      setTimeout(teclar, 700);
+      if ('requestIdleCallback' in window) requestIdleCallback(() => teclar(), { timeout: 3000 });
+      else setTimeout(teclar, 2500);
     }
   }
 
@@ -252,16 +253,20 @@
   if (!REDUIT && matchMedia('(pointer:fine)').matches) {
     const llum = $('.llum');
     let x = innerWidth / 2, y = innerHeight / 2, sx = x, sy = y;
+    let corrent = false, temporitzador;
+    const seguir = () => {
+      sx += (x - sx) * .12; sy += (y - sy) * .12;
+      if (llum) llum.style.transform = `translate3d(${sx}px,${sy}px,0)`;
+      if (corrent) requestAnimationFrame(seguir);
+    };
     addEventListener('pointermove', (e) => {
       x = e.clientX; y = e.clientY;
       if (llum) llum.style.opacity = 1;
+      if (!corrent) { corrent = true; requestAnimationFrame(seguir); }
+      clearTimeout(temporitzador);
+      temporitzador = setTimeout(() => { corrent = false; }, 160);
     }, { passive: true });
     addEventListener('pointerleave', () => llum && (llum.style.opacity = 0));
-    (function seguir() {
-      sx += (x - sx) * .12; sy += (y - sy) * .12;
-      if (llum) llum.style.transform = `translate3d(${sx}px,${sy}px,0)`;
-      requestAnimationFrame(seguir);
-    })();
 
     $$('.btn--gran, .btn--plena').forEach(b => {
       b.addEventListener('pointermove', (e) => {
