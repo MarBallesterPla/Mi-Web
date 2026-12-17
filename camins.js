@@ -103,12 +103,30 @@
     overlay.remove();
   });
 
+  const muntarReinici = () => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'camins-reinici';
+    b.textContent = '↺';
+    b.title = 'Tornar als dos camins de l’inici';
+    b.setAttribute('aria-label', 'Tornar als dos camins de l’inici');
+    b.addEventListener('click', () => {
+      try { localStorage.removeItem(CLAU); } catch (e) {}
+      location.reload();
+    });
+    document.body.appendChild(b);
+  };
+
   if (triat === 'dreta') {
     html.dataset.vista = 'targetes';
     muntarTargetes();
+    muntarReinici();
     return;
   }
-  if (triat) return; // ja s'ha triat el camí esquerra: la web carrega sense cap extra
+  if (triat) { // ja s'ha triat el camí esquerra: la web carrega sense res més
+    muntarReinici();
+    return;
+  }
 
   document.body.appendChild(overlay);
   overlay.querySelector('[data-cami="esquerra"]')?.focus();

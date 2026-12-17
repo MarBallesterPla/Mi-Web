@@ -51,6 +51,13 @@ html[data-vista="detall"] footer{display:none !important}
   font:600 .8rem/1 var(--mono);box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .vista-tornar:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
 
+/* Botó discret per tornar als dos camins des de qualsevol vista */
+.camins-reinici{position:fixed;right:1rem;bottom:5.2rem;z-index:85;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--línia-fort);background:var(--panell);color:var(--groc-fort);font-size:1.2rem;line-height:1;
+  cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.camins-reinici:hover{background:var(--groc);color:var(--tinta)}
+.camins-reinici:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
+
 /* — Detall d'una secció — */
 html[data-vista="detall"][data-seccio="sobre"] #sobre,
 html[data-vista="detall"][data-seccio="fet"] #fet,
