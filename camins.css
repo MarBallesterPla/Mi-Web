@@ -1,0 +1,62 @@
+/* ═══════════════════════════════════════════════════════════════
+   Prova experimental: els dos camins i la vista de targetes.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* — Portada d'entrada — */
+.camins{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1.25rem;
+  background:rgba(12,18,14,.92);backdrop-filter:blur(6px)}
+.camins__dialeg{width:min(680px,100%);max-height:calc(100vh - 2.5rem);overflow:auto;padding:1.6rem;
+  border:1px solid var(--línia-fort);border-radius:12px;background:var(--panell);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.camins__etq{margin:0 0 .4rem;font:600 .7rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--groc-fort)}
+.camins__dialeg h2{margin:0 0 .5rem;font:700 clamp(1.6rem,5vw,2.6rem)/1.05 var(--display);letter-spacing:-.03em}
+.camins__intro{margin:0 0 1rem;color:var(--tènue);font-size:.94rem}
+.camins__svg{display:block;width:100%;height:auto;margin:0 0 1.2rem;border-radius:6px;background:linear-gradient(160deg,#3a2a16,#1c150b)}
+.camins__tronc,.camins__cami{fill:none;stroke:#F4F0E4;stroke-width:7;stroke-linecap:round;stroke-dasharray:340;
+  stroke-dashoffset:340;animation:camins-dibuixar 1.5s var(--baixada) forwards}
+.camins__cami--esq{animation-delay:.45s}
+.camins__cami--dreta{animation-delay:.75s;stroke:#F2C200}
+.camins__bosc{fill:#8FBF9F;opacity:0;animation:camins-apareixer .6s ease forwards 1.9s}
+@keyframes camins-dibuixar{to{stroke-dashoffset:0}}
+@keyframes camins-apareixer{to{opacity:1}}
+.camins__opcions{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.camins__boto{display:flex;flex-direction:column;gap:.25rem;padding:1rem;text-align:left;cursor:pointer;
+  border:1px solid var(--línia-fort);border-radius:8px;background:rgba(242,194,0,.08);color:var(--text)}
+.camins__boto strong{font-family:var(--display);font-size:1.05rem}
+.camins__boto small{font-family:var(--mono);font-size:.7rem;color:var(--tènue)}
+.camins__boto--esq:hover{border-color:#F4F0E4;background:rgba(244,240,228,.12)}
+.camins__boto--dreta:hover{border-color:var(--groc);background:rgba(242,194,0,.18)}
+.camins__boto:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
+@media (max-width:520px){.camins__opcions{grid-template-columns:1fr}}
+
+/* — Vista de targetes (camí de la dreta) — */
+html[data-vista="targetes"] main > *,
+html[data-vista="targetes"] footer,
+html[data-vista="detall"] main > *,
+html[data-vista="detall"] footer{display:none !important}
+
+.vista-targetes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem;
+  padding:2rem 1rem 3rem;max-width:1000px;margin:0 auto}
+.targeta-vista{position:relative;display:flex;flex-direction:column;gap:.4rem;min-height:170px;padding:1.2rem;
+  text-align:left;cursor:pointer;border:1px solid var(--línia);border-radius:10px;background:var(--panell);color:var(--text);
+  transition:transform .3s var(--baixada),border-color .3s,box-shadow .3s}
+.targeta-vista:hover{transform:translateY(-5px);border-color:var(--groc-fort);box-shadow:0 14px 28px -20px rgba(0,0,0,.5)}
+.targeta-vista:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
+.targeta-vista__num{font:600 .7rem/1 var(--mono);color:var(--groc-fort);letter-spacing:.12em}
+.targeta-vista strong{font:700 1.5rem/1.1 var(--display);letter-spacing:-.03em}
+.targeta-vista small{font:.9rem/1.4 var(--cos,system-ui,sans-serif);color:var(--tènue)}
+.targeta-vista__fletxa{position:absolute;right:1rem;bottom:1rem;font-size:1.1rem;color:var(--groc-fort)}
+
+.vista-tornar{position:fixed;left:1rem;bottom:1rem;z-index:90;padding:.7rem 1rem;cursor:pointer;
+  border:1px solid var(--línia-fort);border-radius:999px;background:var(--groc);color:var(--tinta);
+  font:600 .8rem/1 var(--mono);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.vista-tornar:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
+
+/* — Detall d'una secció — */
+html[data-vista="detall"][data-seccio="sobre"] #sobre,
+html[data-vista="detall"][data-seccio="fet"] #fet,
+html[data-vista="detall"][data-seccio="gusta"] #gusta,
+html[data-vista="detall"][data-seccio="llindars"] #llindars,
+html[data-vista="detall"][data-seccio="contacte"] #contacte{display:block !important}
+html[data-vista="detall"][data-seccio="mossets"] #llindars{display:block !important}
+html[data-vista="detall"][data-seccio="mossets"] #llindars > *{display:none !important}
+html[data-vista="detall"][data-seccio="mossets"] #llindars .llindars__extra{display:block !important}
