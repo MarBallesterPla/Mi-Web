@@ -61,3 +61,4 @@ html[data-vista="detall"] > footer{display:none !important}
 /* — Detall d'una secció — */
 .vista-detall{max-width:1100px;margin:0 auto;padding:2rem 1rem 4rem}
 .vista-detall > *{display:block !important}
+.carrusel,.formulari{scroll-margin-top:90px}

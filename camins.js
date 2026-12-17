@@ -89,7 +89,10 @@
       html.dataset.seccio = id;
       tauler.hidden = true;
       tornar.hidden = false;
-      scrollTo(0, 0);
+      const desti = id === 'mossets' ? el.querySelector('.carrusel')
+                  : id === 'contacte' ? el.querySelector('.formulari') : null;
+      if (desti) requestAnimationFrame(() => desti.scrollIntoView({ block: 'start' }));
+      else scrollTo(0, 0);
       tornar.focus();
     });
 
