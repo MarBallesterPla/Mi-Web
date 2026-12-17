@@ -442,6 +442,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .carrusel__indicadors i.is-activa{background:var(--groc);opacity:1}
 .carrusel__comptador{font-family:var(--mono);font-size:.7rem;color:var(--tènue)}
 
+/* El navegador no renderitza les seccions llunyanes fins que s'acosten */
+.sobre,.gusta,.llindars,.peu{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
 /* ————————————
    WIDGET GITHUB
    ──────────────────────────────── */
