@@ -70,11 +70,23 @@
     tornar.hidden = true;
     document.body.appendChild(tornar);
 
+    const detall = document.createElement('div');
+    detall.className = 'vista-detall';
+    document.body.appendChild(detall);
+    const originals = new Map();
+
     tauler.addEventListener('click', (e) => {
       const b = e.target.closest('[data-seccio]');
       if (!b) return;
+      const id = b.dataset.seccio;
+      const el = id === 'mossets'
+        ? document.querySelector('.llindars__extra')
+        : document.getElementById(id);
+      if (!el) return;
+      if (!originals.has(el)) originals.set(el, { pare: el.parentNode, seguent: el.nextSibling });
+      detall.appendChild(el);
       html.dataset.vista = 'detall';
-      html.dataset.seccio = b.dataset.seccio;
+      html.dataset.seccio = id;
       tauler.hidden = true;
       tornar.hidden = false;
       scrollTo(0, 0);
@@ -82,6 +94,8 @@
     });
 
     tornar.addEventListener('click', () => {
+      originals.forEach((o, el) => o.pare.insertBefore(el, o.seguent));
+      originals.clear();
       html.dataset.vista = 'targetes';
       delete html.dataset.seccio;
       tauler.hidden = false;
