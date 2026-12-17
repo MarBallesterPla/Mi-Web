@@ -22,7 +22,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="styles.css"></noscript>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -38,9 +39,10 @@
   <!-- ══ CAPÇALERA FIXA: monograma + navegació + tema ══ -->
   <header class="cap" id="dalt">
     <div class="cap__barra embolcall">
-      <a class="marca" href="#dalt" aria-label="Mar Ballester — Anar dalt">
+      <a class="marca" href="#dalt">
         <span class="marca__segell" aria-hidden="true">M</span>
         <span class="marca__nom">Mar&nbsp;Ballester</span>
+        <span class="visually-hidden">Anar dalt</span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegació principal">
@@ -148,7 +150,7 @@
 
                     <figure class="retrat" data-reveal>
             <div class="retrat__marc retrat__marc--foto">
-              <img src="media/fotos/mar-plana.webp" alt="Mar a la vora de la Plana, amb el cotxe, en un dia de camp" loading="lazy" decoding="async" width="1600" height="1185">
+              <img src="media/fotos/mar-plana.webp" alt="Mar a la vora de la Plana, amb el cotxe, en un dia de camp" loading="lazy" decoding="async" width="800" height="593">
             </div>
             <figcaption>Un camí de veritat, al costat de casa. El carnet va ser un objectiu que em va costar molt.</figcaption>
           </figure>
