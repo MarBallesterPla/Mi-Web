@@ -8,7 +8,7 @@
     estudis: "Mar estudia 1r de DAM a l'IES Simarro (Xàtiva). Abans va provar Enginyeria Tècnica de Gestió de Sistemes i ara ha agafat una segona oportunitat, mosset a mosset.",
     projectes: "Mar ha fet cursos d'Ofimàtica, Disseny Web i Multimèdia, i ara estudia Programació amb IA a 1r de DAM. També ha fet un projecte propi: una CLI per a buscar i ordenar ofertes de feina des del terminal. Pots vore-ho a la secció \"El que he fet\".",
     llibres: "El seu llibre dels llindars és El perfum, de Patrick Süskind: li va fer percebre el món a través d'un sentit al qual no solem prestar atenció. Pots llegir-ne un tros a la secció \"Els llindars\".",
-    gustos: "Fora de classe li agrada caminar per la natura, anar al gimnàs, passar temps amb la família i aprendre coses noves. En música, li agrada Stevie Wonder, el funk i el soul dels 70 i el disco dels 80; en cinema, Project Hail Mary i El Senyor dels Anells; i en sèries, Reacher i The Wheel of Time.",
+    gustos: "Fora de classe li agrada caminar per la natura, anar al gimnàs, passar temps amb la família i aprendre coses noves. En música, li agrada Stevie Wonder, el funk i el soul dels 70 i el disco dels 80; en cinema, Project Hail Mary i El Senyor dels Anells; i en sèries, Reacher i Perdidos.",
     contacte: "Pots escriure a Mar a mar_ballester@hotmail.com. També tens l'enllaç de correu a la secció de Contacte.",
     practiques: "Mar està buscant pràctiques FCT per la zona de Xàtiva o València. Si li vols fer una proposta, el millor és escriure-li a mar_ballester@hotmail.com.",
     historia: "Mar no va encaixar en Enginyeria Tècnica de Gestió de Sistemes, però ho va prendre com una dada, no com un fracàs. Ara continua aprenent pas a pas: mosset a mosset.",
