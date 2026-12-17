@@ -33,6 +33,10 @@ html[data-vista="targetes"] main > *,
 html[data-vista="targetes"] > footer,
 html[data-vista="detall"] main > *,
 html[data-vista="detall"] > footer{display:none !important}
+html[data-vista="detall"] main > .es-activa,
+html[data-vista="detall"] > footer.es-activa{display:block !important}
+#llindars.mostra-extra > .embolcall > *{display:none !important}
+#llindars.mostra-extra .llindars__extra{display:block !important}
 
 .vista-targetes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem;
   padding:2rem 1rem 3rem;max-width:1000px;margin:0 auto}
@@ -60,9 +64,8 @@ html[data-vista="detall"] > footer{display:none !important}
 .camins-reinici:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
 
 /* — Detall d'una secció — */
-.vista-detall{max-width:1100px;margin:0 auto;padding:2rem 1rem 4rem}
-.vista-detall > *{display:block !important}
-.vista-detall__cap{margin-bottom:1.6rem;padding-bottom:1.1rem;border-bottom:1px solid var(--línia)}
+.vista-detall__cap{display:none;margin-bottom:1.6rem;padding-bottom:1.1rem;border-bottom:1px solid var(--línia);max-width:1100px;margin-left:auto;margin-right:auto}
+html[data-vista="detall"] .vista-detall__cap{display:block !important}
 .vista-detall__etq{margin:0 0 .35rem;font:600 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--groc-fort)}
 .vista-detall__cap h2{margin:0 0 .4rem;font:700 clamp(2rem,6vw,3.4rem)/1 var(--display);letter-spacing:-.04em}
 .vista-detall__sub{margin:0;color:var(--tènue);font-size:.95rem}

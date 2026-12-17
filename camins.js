@@ -70,45 +70,38 @@
     tornar.hidden = true;
     document.body.appendChild(tornar);
 
-    const detall = document.createElement('div');
-    detall.className = 'vista-detall';
-    document.body.appendChild(detall);
-    const originals = new Map();
+    const cap = document.createElement('header');
+    cap.className = 'vista-detall__cap';
+    document.body.appendChild(cap);
+
+    const neteja = () => document.querySelectorAll('.es-activa, .mostra-extra')
+      .forEach(x => { x.classList.remove('es-activa'); x.classList.remove('mostra-extra'); });
 
     tauler.addEventListener('click', (e) => {
       const b = e.target.closest('[data-seccio]');
       if (!b) return;
       const id = b.dataset.seccio;
-      const el = id === 'mossets'
-        ? document.querySelector('.llindars__extra')
-        : document.getElementById(id);
+      const el = document.getElementById(id === 'mossets' ? 'llindars' : id);
       if (!el) return;
-      if (!originals.has(el)) originals.set(el, { pare: el.parentNode, seguent: el.nextSibling });
+      neteja();
+      el.classList.add('es-activa');
+      if (id === 'mossets') el.classList.add('mostra-extra');
       const seccio = SECCIONS.find(s => s.id === id);
-      if (seccio) {
-        const cap = document.createElement('header');
-        cap.className = 'vista-detall__cap';
-        cap.innerHTML = `<p class="vista-detall__etq">${seccio.num} — Secció</p><h2>${seccio.titol}</h2><p class="vista-detall__sub">${seccio.sub}</p>`;
-        detall.appendChild(cap);
-      }
-      detall.appendChild(el);
+      if (seccio) cap.innerHTML = `<p class="vista-detall__etq">${seccio.num} — Secció</p><h2>${seccio.titol}</h2><p class="vista-detall__sub">${seccio.sub}</p>`;
       html.dataset.vista = 'detall';
-      html.dataset.seccio = id;
       tauler.hidden = true;
       tornar.hidden = false;
-      const desti = id === 'mossets' ? el.querySelector('.carrusel')
-                  : id === 'contacte' ? el.querySelector('.formulari') : null;
+      const desti = id === 'mossets' ? document.querySelector('#llindars .carrusel')
+                  : id === 'contacte' ? document.querySelector('#contacte .formulari') : null;
       if (desti) requestAnimationFrame(() => desti.scrollIntoView({ block: 'start' }));
       else scrollTo(0, 0);
       tornar.focus();
     });
 
     tornar.addEventListener('click', () => {
-      originals.forEach((o, el) => o.pare.insertBefore(el, o.seguent));
-      originals.clear();
-      detall.replaceChildren();
+      neteja();
+      cap.innerHTML = '';
       html.dataset.vista = 'targetes';
-      delete html.dataset.seccio;
       tauler.hidden = false;
       tornar.hidden = true;
       scrollTo(0, 0);
