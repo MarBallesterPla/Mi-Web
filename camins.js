@@ -84,6 +84,13 @@
         : document.getElementById(id);
       if (!el) return;
       if (!originals.has(el)) originals.set(el, { pare: el.parentNode, seguent: el.nextSibling });
+      const seccio = SECCIONS.find(s => s.id === id);
+      if (seccio) {
+        const cap = document.createElement('header');
+        cap.className = 'vista-detall__cap';
+        cap.innerHTML = `<p class="vista-detall__etq">${seccio.num} — Secció</p><h2>${seccio.titol}</h2><p class="vista-detall__sub">${seccio.sub}</p>`;
+        detall.appendChild(cap);
+      }
       detall.appendChild(el);
       html.dataset.vista = 'detall';
       html.dataset.seccio = id;
@@ -99,6 +106,7 @@
     tornar.addEventListener('click', () => {
       originals.forEach((o, el) => o.pare.insertBefore(el, o.seguent));
       originals.clear();
+      detall.replaceChildren();
       html.dataset.vista = 'targetes';
       delete html.dataset.seccio;
       tauler.hidden = false;
