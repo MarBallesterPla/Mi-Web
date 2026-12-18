@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Prova experimental: els dos camins i la vista de targetes.
+   Prova experimental: els dos camins i la vista de llindars.
    ═══════════════════════════════════════════════════════════════ */
 
 /* — Portada d'entrada — */
@@ -28,33 +28,81 @@
 .camins__boto:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
 @media (max-width:520px){.camins__opcions{grid-template-columns:1fr}}
 
-/* — Vista de targetes (camí de la dreta) — */
-html[data-vista="targetes"] main > *,
-html[data-vista="targetes"] > footer,
-html[data-vista="detall"] main > *,
-html[data-vista="detall"] > footer{display:none !important}
-html[data-vista="detall"] main > .es-activa,
-html[data-vista="detall"] > footer.es-activa{display:block !important}
-#llindars.mostra-extra > .embolcall > *{display:none !important}
-#llindars.mostra-extra .llindars__extra{display:block !important}
+/* — Camí de la dreta — */
+/* El marcador data-seccio del <html> diu què es veu. buit = la portada
+   dels llindars; omplit = eixa secció. Les regles no depenen de la
+   estructura perquè el <main> de l'HTML es tanca abans d'hora. */
 
-.vista-targetes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem;
-  padding:2rem 1rem 3rem;max-width:1000px;margin:0 auto}
-.targeta-vista{position:relative;display:flex;flex-direction:column;gap:.4rem;min-height:170px;padding:1.2rem;
-  text-align:left;cursor:pointer;border:1px solid var(--línia);border-radius:10px;background:var(--panell);color:var(--text);
-  transition:transform .3s var(--baixada),border-color .3s,box-shadow .3s}
-.targeta-vista:hover{transform:translateY(-5px);border-color:var(--groc-fort);box-shadow:0 14px 28px -20px rgba(0,0,0,.5)}
-.targeta-vista:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
-.targeta-vista__num{font:600 .7rem/1 var(--mono);color:var(--groc-fort);letter-spacing:.12em}
-.targeta-vista strong{font:700 1.5rem/1.1 var(--display);letter-spacing:-.03em}
-.targeta-vista small{font:.9rem/1.4 var(--cos,system-ui,sans-serif);color:var(--tènue)}
-.targeta-vista__fletxa{position:absolute;right:1rem;bottom:1rem;font-size:1.1rem;color:var(--groc-fort)}
+/* 1. Amagar el full llarg sempre, menys la secció 04, que fa de portada
+      i la que s'obri quan es tria un vincle. */
+html.dreta main > section:not(.es-activa),
+html.dreta #llindars:not(.es-activa),
+html.dreta #contacte:not(.es-activa){display:none !important}
 
+/* 2. La portada: la graella dels llindars, amb targeta i tot. */
+.seccio-portada .llindars__graella.portada-llindars{display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1rem}
+
+/* 3. Secció oberta: es mostra sola, amb la seua capçalera gran. La
+      portada (sempre encesa) s'apaga quan s'obri qualsevol altra secció;
+      si el que s'obri és la 04, la portada no estorba: eixa és ella. */
+html.dreta .es-activa{display:block !important}
+html.dreta[data-seccio]:not([data-seccio=""]):not([data-seccio="llindars"]):not([data-seccio="mossets"]):not([data-seccio="disco"]) .seccio-portada{display:none !important}
+
+/* Més mossets (el carrusel i els mossets de sota) no es veu a la
+   portada: només s'obri quan un vincle hi porta. */
+html.dreta .llindars__extra{display:none !important}
+html.dreta[data-seccio="mossets"] .llindars__extra,
+html.dreta[data-seccio="disco"] .llindars__extra{display:block !important}
+html.dreta[data-seccio="mossets"] .seccio-portada > .embolcall > :not(.llindars__extra),
+html.dreta[data-seccio="disco"] .seccio-portada > .embolcall > :not(.llindars__extra){display:none !important}
+
+/* Quan hi porta la Sèrie: només el mosset «Música · Disco i funk dels
+   70/80», sense el títol Més mossets ni el carrusel de poesia que té
+   a sota. */
+html.dreta[data-seccio="disco"] .llindars__extra > .subtitol,
+html.dreta[data-seccio="disco"] .llindars__extra > .intro,
+html.dreta[data-seccio="disco"] .carrusel,
+html.dreta[data-seccio="disco"] .llindars__propi,
+html.dreta[data-seccio="disco"] .mossets .mosset:not(:first-child){display:none !important}
+
+/* Cada llindar, com una targeta: el vincle penja al peu. */
+#llindars .llindar{display:flex;flex-direction:column}
+.llindar__vincle{display:flex;align-items:center;gap:.7rem;margin-top:auto;padding:.8rem 1rem;text-decoration:none;
+  border:1px dashed var(--línia-fort);border-radius:8px;background:rgba(242,194,0,.06);color:var(--text);
+  font:600 .85rem/1.2 var(--mono);transition:border-color .3s,border-style .3s,background .3s}
+.llindar__vincle:hover{border-color:var(--groc);border-style:solid;background:rgba(242,194,0,.16)}
+.llindar__vincle:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
+/* El número és el mateix que el del llindar: la línia puntejada ix d'ací
+   i va fins a la secció que correspon. */
+.llindar__vincle > span:first-child{flex:none;font:700 .7rem/1 var(--mono);color:var(--groc-fort);letter-spacing:.12em}
+.llindar__vincle > span:nth-child(2){flex:1;font-family:var(--display);font-size:1.02rem;font-weight:700;letter-spacing:-.02em}
+.llindar__vincle > span:last-child{color:var(--groc-fort);font-size:1.05rem}
+.llindar__nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 0}
+.llindar__nav button{display:flex;align-items:center;gap:.4rem;padding:.5rem .8rem;cursor:pointer;
+  border:1px solid var(--línia);border-radius:999px;background:var(--panell);color:var(--text);
+  font:600 .8rem/1.1 var(--mono);transition:border-color .3s}
+.llindar__nav button:hover{border-color:var(--groc-fort)}
+.llindar__nav button:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
+.llindar__nav span{color:var(--tènue);font-weight:500}
+
+/* Un sol llindar al mig quan naveges amb les fletxes. */
+html.dreta[data-llindar]:not([data-llindar=""]) .portada-llindars > .llindar{display:none !important}
+html.dreta[data-llindar="llindar1"] #llindars #llindar1,
+html.dreta[data-llindar="llindar2"] #llindars #llindar2,
+html.dreta[data-llindar="llindar3"] #llindars #llindar3,
+html.dreta[data-llindar="llindar4"] #llindars #llindar4,
+html.dreta[data-llindar="llindar5"] #llindars #llindar5,
+html.dreta[data-llindar="llindar6"] #llindars #llindar6{display:flex !important}
+
+/* Més mossets obert des de la portada: el carrusel, i prou. */
+
+/* — Elements fixos del camí dreta — */
 .vista-tornar{position:fixed;left:1rem;bottom:1rem;z-index:90;padding:.7rem 1rem;cursor:pointer;
   border:1px solid var(--línia-fort);border-radius:999px;background:var(--groc);color:var(--tinta);
   font:600 .8rem/1 var(--mono);box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .vista-tornar:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
-.vista-targetes[hidden],.vista-tornar[hidden]{display:none !important}
+.vista-tornar[hidden]{display:none !important}
 
 /* Botó discret per tornar als dos camins des de qualsevol vista */
 .camins-reinici{position:fixed;right:1rem;bottom:5.2rem;z-index:85;width:40px;height:40px;border-radius:50%;
@@ -63,9 +111,9 @@ html[data-vista="detall"] > footer.es-activa{display:block !important}
 .camins-reinici:hover{background:var(--groc);color:var(--tinta)}
 .camins-reinici:focus-visible{outline:3px solid var(--groc-fort);outline-offset:2px}
 
-/* — Detall d'una secció — */
+/* — Capçalera de secció oberta — */
 .vista-detall__cap{display:none;margin-bottom:1.6rem;padding-bottom:1.1rem;border-bottom:1px solid var(--línia);max-width:1100px;margin-left:auto;margin-right:auto}
-html[data-vista="detall"] .vista-detall__cap{display:block !important}
+html[data-seccio]:not([data-seccio=""]) .vista-detall__cap{display:block !important}
 .vista-detall__etq{margin:0 0 .35rem;font:600 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--groc-fort)}
 .vista-detall__cap h2{margin:0 0 .4rem;font:700 clamp(2rem,6vw,3.4rem)/1 var(--display);letter-spacing:-.04em}
 .vista-detall__sub{margin:0;color:var(--tènue);font-size:.95rem}
