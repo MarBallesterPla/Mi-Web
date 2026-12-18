@@ -10,14 +10,53 @@
 .camins__etq{margin:0 0 .4rem;font:600 .7rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--groc-fort)}
 .camins__dialeg h2{margin:0 0 .5rem;font:700 clamp(1.6rem,5vw,2.6rem)/1.05 var(--display);letter-spacing:-.03em}
 .camins__intro{margin:0 0 1rem;color:var(--tènue);font-size:.94rem}
-.camins__svg{display:block;width:100%;height:auto;margin:0 0 1.2rem;border-radius:6px;background:linear-gradient(160deg,#3a2a16,#1c150b)}
-.camins__tronc,.camins__cami{fill:none;stroke:#F4F0E4;stroke-width:7;stroke-linecap:round;stroke-dasharray:340;
-  stroke-dashoffset:340;animation:camins-dibuixar 3.4s var(--baixada) forwards}
-.camins__cami--esq{animation-delay:1.1s}
-.camins__cami--dreta{animation-delay:2.2s;stroke:#F2C200}
-.camins__bosc{fill:#8FBF9F;opacity:0;animation:camins-apareixer .9s ease forwards 5.1s}
+.camins__svg{display:block;width:100%;height:auto;margin:0 0 1.2rem;border-radius:6px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px var(--línia-fort)}
+/* La càmera s'eleva suaument i es va tornant zenital: l'escena creix i
+   baixa, de manera que la muntanya queda al centre i els camins semblen
+   continuar-ne per darrere. */
+.camins__camera{transform-origin:304px 68px;animation:camins-camara 7s ease-in-out forwards}
+@keyframes camins-camara{
+  0%{transform:scale(1) translateY(0)}
+  55%{transform:scale(1.01) translateY(1px)}
+  100%{transform:scale(1.06) translateY(6px)}
+}
+.camins__paisatge,.camins__canyissos,.camins__flors,.camins__martinet,
+.camins__nodi,.camins__fulla{opacity:0}
+.camins__paisatge,.camins__muntanya{opacity:0;animation:camins-apareixer 1s ease forwards}
+.camins__canyissos{animation:camins-apareixer 1s ease forwards 1.2s}
+.camins__flors{animation:camins-apareixer 1.1s ease forwards .5s}
+.camins__martinet{animation:camins-apareixer .8s ease forwards 4.6s}
+/* Els senders: vora de terra, farcit clar i després la ratlla de color. */
+.camins__vores,.camins__cami-fons,.camins__tronc,.camins__ruta{
+  fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:360;stroke-dashoffset:360}
+.camins__vores{stroke:#8d6e4c;stroke-width:15;animation:camins-dibuixar 1.3s ease forwards .2s}
+.camins__cami-fons{stroke:#e9d7ae;stroke-width:10;animation:camins-dibuixar 1.5s ease forwards .35s}
+.camins__tronc{stroke:#c8a873;stroke-width:3.5;animation:camins-dibuixar 1.6s ease forwards .5s}
+.camins__ruta{stroke-width:4.5;animation:camins-dibuixar 2s ease forwards}
+.camins__ruta--esq{stroke:#f7edd2;animation-delay:.8s}
+.camins__ruta--dreta{stroke:#e8b53f;animation-delay:1.8s}
+.camins__nodi{fill:#fff3c4;stroke:#8d6e4c;stroke-width:1.5;animation:camins-apareixer .6s ease forwards 3.4s}
+.camins__fulla{animation:camins-fulla 5.5s ease-in-out infinite}
+.camins__fulla--1{animation-delay:4.2s}
+.camins__fulla--2{animation-delay:4.9s}
+.camins__fulla--3{animation-delay:5.4s}
+.camins__fulla--4{animation-delay:4.6s}
 @keyframes camins-dibuixar{to{stroke-dashoffset:0}}
 @keyframes camins-apareixer{to{opacity:1}}
+@keyframes camins-fulla{
+  0%{opacity:0;transform:translate(0,-8px) rotate(0)}
+  18%{opacity:.85}
+  80%{opacity:.6}
+  100%{opacity:0;transform:translate(-14px,28px) rotate(220deg)}
+}
+/* Si el sistema demana menys moviment, es veu tot complet i quiet. */
+@media (prefers-reduced-motion:reduce){
+  .camins__camera{animation:none;transform:none}
+  .camins__vores,.camins__cami-fons,.camins__tronc,.camins__ruta{stroke-dashoffset:0;animation:none}
+  .camins__paisatge,.camins__muntanya,.camins__canyissos,.camins__flors,
+  .camins__martinet,.camins__nodi,.camins__fulla{opacity:1;animation:none}
+}
 .camins__opcions{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .camins__boto{display:flex;flex-direction:column;gap:.25rem;padding:1rem;text-align:left;cursor:pointer;
   border:1px solid var(--línia-fort);border-radius:8px;background:rgba(242,194,0,.08);color:var(--text)}
@@ -47,15 +86,17 @@ html.dreta #contacte:not(.es-activa){display:none !important}
       portada (sempre encesa) s'apaga quan s'obri qualsevol altra secció;
       si el que s'obri és la 04, la portada no estorba: eixa és ella. */
 html.dreta .es-activa{display:block !important}
-html.dreta[data-seccio]:not([data-seccio=""]):not([data-seccio="llindars"]):not([data-seccio="mossets"]):not([data-seccio="disco"]) .seccio-portada{display:none !important}
+html.dreta[data-seccio]:not([data-seccio=""]):not([data-seccio="llindars"]):not([data-seccio="mossets"]):not([data-seccio="disco"]):not([data-seccio="mossets-llista"]) .seccio-portada{display:none !important}
 
 /* Més mossets (el carrusel i els mossets de sota) no es veu a la
    portada: només s'obri quan un vincle hi porta. */
 html.dreta .llindars__extra{display:none !important}
 html.dreta[data-seccio="mossets"] .llindars__extra,
-html.dreta[data-seccio="disco"] .llindars__extra{display:block !important}
+html.dreta[data-seccio="disco"] .llindars__extra,
+html.dreta[data-seccio="mossets-llista"] .llindars__extra{display:block !important}
 html.dreta[data-seccio="mossets"] .seccio-portada > .embolcall > :not(.llindars__extra),
-html.dreta[data-seccio="disco"] .seccio-portada > .embolcall > :not(.llindars__extra){display:none !important}
+html.dreta[data-seccio="disco"] .seccio-portada > .embolcall > :not(.llindars__extra),
+html.dreta[data-seccio="mossets-llista"] .seccio-portada > .embolcall > :not(.llindars__extra){display:none !important}
 
 /* Quan hi porta la Sèrie: només el mosset «Música · Disco i funk dels
    70/80», sense el títol Més mossets ni el carrusel de poesia que té
@@ -65,6 +106,12 @@ html.dreta[data-seccio="disco"] .llindars__extra > .intro,
 html.dreta[data-seccio="disco"] .carrusel,
 html.dreta[data-seccio="disco"] .llindars__propi,
 html.dreta[data-seccio="disco"] .mossets .mosset:not(:first-child){display:none !important}
+/* La llista sencera: sense el títol ni el carrusel, però amb els quatre
+   mossets (disco i funk, cinema, Reacher i Orgull i Prejudici). */
+html.dreta[data-seccio="mossets-llista"] .llindars__extra > .subtitol,
+html.dreta[data-seccio="mossets-llista"] .llindars__extra > .intro,
+html.dreta[data-seccio="mossets-llista"] .carrusel,
+html.dreta[data-seccio="mossets-llista"] .llindars__propi{display:none !important}
 
 /* Cada llindar, com una targeta: el vincle penja al peu. */
 #llindars .llindar{display:flex;flex-direction:column}
